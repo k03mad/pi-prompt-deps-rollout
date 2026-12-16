@@ -1,0 +1,31 @@
+{
+  "name": "@k03mad/pi-prompt-deps-rollout",
+  "version": "0.1.0",
+  "description": "A /deps-rollout prompt for Pi that updates, verifies and pushes npm dependency upgrades across repositories in dependency order",
+  "keywords": [
+    "dependency-updates",
+    "npm",
+    "pi-package",
+    "pi-prompt"
+  ],
+  "license": "MIT",
+  "maintainers": [
+    "Kirill Molchanov <k03.mad@gmail.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k03mad/pi-prompt-deps-rollout.git"
+  },
+  "files": [
+    "prompts/deps-rollout.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "prompts": [
+      "./prompts/deps-rollout.md"
+    ]
+  }
+}
