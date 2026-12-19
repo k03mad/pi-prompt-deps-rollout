@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.2]
+
+### Changed
+
+- Pi now discovers `/deps-rollout` directly from the `prompts` directory. The prompt itself is unchanged.
+
 ## [0.1.1]
 
 ### Changed
