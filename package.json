@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-prompt-deps-rollout",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "A /deps-rollout prompt for Pi that updates, verifies and pushes npm dependency upgrades across repositories in dependency order",
   "keywords": [
     "dependency-updates",

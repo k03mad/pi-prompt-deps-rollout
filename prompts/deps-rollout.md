@@ -25,16 +25,20 @@ If missing or ambiguous, ask for the directory first. Expand `~` and resolve rel
 
 - Repeat `npm audit`. Group findings, trace dependency chains, distinguish runtime from development exposure and suggest fixes. Existing vulnerabilities alone don't block release. Discuss new ones before pushing. No automatic `npm audit fix` or overrides.
 - For every upgrade, including patches, check available changelogs and release notes against actual usage, Node.js requirements and dependency compatibility. Reuse research across projects, not conclusions about usage.
-- In changed projects, run applicable lint, type, test, build and other checks, including locally reproducible CI checks, without duplication. Smoke-test in a temporary directory if needed. Ask before destructive or interactive commands.
+
+Only in projects with upgrades:
+
+- Bump existing versions, including private packages. Use patch for development-only upgrades; otherwise apply SemVer based on consumer impact. Sync the lockfile. Don't create tags.
+- Update the changelog only if present, following its style. List runtime and optional upgrades with new versions, summarize development upgrades and describe compatibility fixes separately.
+- Run applicable lint, type, test, build and other checks on the final changes, including locally reproducible CI checks, without duplication. Smoke-test in a temporary directory if needed. Ask before destructive or interactive commands.
 - Group problems by cause. Propose concrete fixes with minimal diffs. Await approval for source changes, breaking changes or rollbacks. Never disable lint rules, relax type checks or weaken tests. Recheck approved fixes.
 
 ## Release
 
 Automatically commit and push only verified upgrades with no unresolved blockers, even when CI publishes or deploys. Never publish or deploy manually.
 
-- Bump existing versions, including private packages. Use patch for development-only upgrades; otherwise apply SemVer based on consumer impact. Sync the lockfile. Don't create tags.
-- Update the changelog only if present, following its style. List runtime and optional upgrades with new versions, summarize development upgrades and describe compatibility fixes separately.
-- Review the diff and stage only rollout files. Make one English Conventional Commit: `chore(deps-dev)` for development-only updates, otherwise `chore(deps)`. Aim for an informative subject within 72 characters. Group all upgrades by type with old → new versions in the body. Explain compatibility fixes separately. Omit agent signatures and co-author trailers.
+- Review `git status --short` and the diff before staging only rollout changes. Immediately before committing, verify you're still on the default branch, HEAD matches the commit recorded after pulling, and the full `git diff --cached` matches the verified changes. On any mismatch or unrelated change, stop for that repository and ask without resetting or unstaging anything.
+- Make one English Conventional Commit: `chore(deps-dev)` for development-only updates, otherwise `chore(deps)`. Aim for an informative subject within 72 characters. Group all upgrades by type with old → new versions in the body. Explain compatibility fixes separately. Omit agent signatures and co-author trailers.
 - Verify this is the only commit since the pull. Push it to the same remote and default branch. Respect hooks and branch protection. Ask if a PR is required.
 - Verify the remote commit and its CI/CD runs. Inspect failures and propose fixes. Confirm expected publications with `npm view` at the exact version. Wait until each consumer's registry shows the release as `latest` before proceeding. Allow for CI startup delays and registry caching. Limit retries and wait times. On timeout, report the result as unconfirmed, not failed, and hold affected consumers.
 

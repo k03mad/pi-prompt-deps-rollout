@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.4]
+
+### Fixed
+
+- `/deps-rollout` now runs final checks after updating versions and changelogs, and stops before committing if the branch, HEAD or staged changes differ from what was verified.
+
 ## [0.1.3]
 
 ### Changed
