@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0]
+
+### Changed
+
+- `/deps-rollout` now pushes routine development updates without bumping the package version or editing the changelog. Shared configs still get releases for core tool upgrades.
+- Pi skips unnecessary installs and duplicate checks, batches questions and continues independent work while waiting for approval or CI.
+- Projects using a shared package wait for npm only when that package needs a release.
+
 ## [0.1.4]
 
 ### Fixed

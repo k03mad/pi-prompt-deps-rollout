@@ -7,7 +7,7 @@
 
 # [Pi Prompt Deps Rollout](https://pi.dev/packages/@k03mad/pi-prompt-deps-rollout)
 
-Update npm dependencies across Git repositories with [Pi](https://pi.dev). `/deps-rollout` asks Pi to update shared packages first and wait for their releases to reach npm before updating projects that depend on them.
+Update npm dependencies across Git repositories with [Pi](https://pi.dev). `/deps-rollout` prioritizes shared packages and runs independent updates in parallel. Dependent projects wait for npm only when a shared package needs a release.
 
 > [!WARNING]
 > The prompt instructs Pi to commit and push verified upgrades to each repository’s default branch without asking for confirmation. These pushes can trigger automatic releases and deployments.
@@ -27,6 +27,8 @@ pi install npm:@k03mad/pi-prompt-deps-rollout
 
 Pass the parent directory of your repositories. Without a path, Pi asks for one. It looks only one level deep and pulls clean repositories with no unpublished commits. For monorepos, non-npm projects and repositories without a root `package.json`, it stops after the pull.
 
-Pi uses `ncu` if installed or `npm view` otherwise. It checks for stable releases including majors, runs `npm i`, compares audit results and runs project checks. The prompt asks Pi to get approval before applying code fixes or accepting breaking changes.
+Pi checks for stable releases including majors using `ncu` or `npm view`. It runs `npm i` only for projects with upgrades, compares audit results and runs project checks. Pi asks before editing code or tests or accepting breaking changes.
+
+Routine development updates are pushed without a version bump or changelog entry. Pi bumps versions for runtime or optional dependency upgrades, changes to behavior, compatibility or shipped builds, and core tool upgrades in shared configs.
 
 The final report lists dependency changes, CI/CD and npm results, skipped projects and unresolved issues.
