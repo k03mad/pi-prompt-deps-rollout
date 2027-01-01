@@ -25,7 +25,7 @@ pi install npm:@k03mad/pi-prompt-deps-rollout
 /deps-rollout "work/open source"
 ```
 
-Pass the parent directory of your repositories. Without a path, Pi asks for one. It looks only one level deep and pulls clean repositories with no unpublished commits. For monorepos, non-npm projects and repositories without a root `package.json`, it stops after the pull.
+Pass the parent directory of your repositories. Without a path, Pi asks for one. Pi searches subdirectories recursively, skipping symlinks and `node_modules`. It stops at each Git root, so repositories inside other repositories are excluded. Pi pulls clean repositories with no unpublished commits. For monorepos, non-npm projects and repositories without a root `package.json`, it stops after the pull.
 
 Pi checks for stable releases including majors using `ncu` or `npm view`. It runs `npm i` only for projects with upgrades, compares audit results and runs project checks. Pi asks before editing code or tests or accepting breaking changes.
 

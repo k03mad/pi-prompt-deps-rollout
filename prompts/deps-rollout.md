@@ -5,7 +5,7 @@ argument-hint: "<directory>"
 
 Parent directory: `$@`
 
-Ask if missing or ambiguous. Expand `~`; resolve relative paths from cwd. Process only immediate child Git roots. Never follow links outside the parent.
+Ask if missing or ambiguous. Expand `~`; resolve relative paths from cwd. Search recursively below the parent for Git roots. Stop descending each branch at the first directory containing a `.git` directory or file. Skip symlinks and `node_modules`.
 
 Work autonomously. Avoid duplication, batch questions and continue independent work while awaiting approval.
 
@@ -13,7 +13,7 @@ Work autonomously. Avoid duplication, batch questions and continue independent w
 
 - Fetch once; identify default via remote HEAD. Require clean trees and no unpublished commits on current/default branches. Switch to default, `git merge --ff-only` its fetched upstream and record HEAD. Skip unsafe repositories and ask. Never stash, hard-reset, rebase or force-push.
 - Skip monorepos/workspaces, non-npm projects and repositories without root `package.json`. Ask about `packageManager` and lockfile conflicts.
-- Build a package-name graph. Parallelize independent projects, shared packages first. If no release is needed, unblock consumers immediately. Report cycles/blockers.
+- Build one package-name graph across all discovered repositories. Parallelize independent projects, shared packages first. If no release is needed, unblock consumers immediately. Report cycles/blockers.
 
 ## Update
 

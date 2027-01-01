@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0]
+
+### Changed
+
+- `/deps-rollout` now searches subdirectories recursively and uses one dependency graph across all discovered repositories. It skips symlinks and `node_modules` and stops at each Git root.
+
 ## [0.2.0]
 
 ### Changed
